@@ -273,7 +273,10 @@ export default function ManageKnowledgeLibraryPage() {
           <TableBody>
             {sampleDocuments.map((doc) => (
               <TableRow key={doc.id}>
-                <TableCell className="font-medium">{doc.title}</TableCell>
+                <TableCell className="font-medium">
+                  {doc.abstract && <span className="text-muted-foreground block text-xs">{doc.abstract}</span>}
+                  {doc.title}
+                </TableCell>
                 <TableCell>{doc.category}</TableCell>
                 <TableCell>{doc.year}</TableCell>
                 <TableCell className="text-right">
@@ -292,5 +295,3 @@ export default function ManageKnowledgeLibraryPage() {
     </Card>
   );
 }
-
-    

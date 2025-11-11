@@ -1,5 +1,6 @@
+
 import Link from 'next/link';
-import { BookOpen, LogOut, Newspaper, LayoutDashboard } from 'lucide-react';
+import { BookOpen, LogOut, Newspaper, LayoutDashboard, Image as ImageIcon } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { Logo } from '@/components/logo';
@@ -16,6 +17,7 @@ const navLinks = [
     icon: BookOpen,
   },
   { href: '/admin/new-updates', label: 'New Updates', icon: Newspaper },
+  { href: '/admin/image-management', label: 'Image Management', icon: ImageIcon },
 ];
 
 export default function AdminLayout({
