@@ -27,17 +27,21 @@ import {
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { Separator } from '@/components/ui/separator';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const imageSchema = z.object({
-  url: z.string().optional(),
+  id: z.string(),
+  description: z.string(),
+  imageUrl: z.string().optional(),
+  imageHint: z.string(),
   file: z.any().optional(),
-}).refine(data => !!data.url || !!data.file, {
+}).refine(data => !!data.imageUrl || !!data.file, {
     message: 'โปรดป้อน URL หรืออัปโหลดไฟล์',
-    path: ['url'],
+    path: ['imageUrl'],
 }).refine(data => {
-    if (data.url && data.url.trim().length > 0) {
+    if (data.imageUrl && data.imageUrl.trim().length > 0) {
         try {
-            new URL(data.url);
+            new URL(data.imageUrl);
         } catch (error) {
             return false;
         }
@@ -45,7 +49,7 @@ const imageSchema = z.object({
     return true;
 }, {
     message: 'โปรดป้อน URL ที่ถูกต้อง',
-    path: ['url'],
+    path: ['imageUrl'],
 });
 
 
@@ -54,20 +58,27 @@ type ImageFormValues = z.infer<typeof imageSchema>;
 function ImageUploader({
   title,
   description,
-  currentImageUrl,
   recommendedSize,
   form,
   fieldName,
 }: {
   title: string;
   description: string;
-  currentImageUrl: string;
   recommendedSize: string;
   form: any;
-  fieldName: 'logo' | `sliderImage${number}`;
+  fieldName: 'logo' | `sliderImage1` | `sliderImage2` | `sliderImage3`;
 }) {
-  const [preview, setPreview] = React.useState(currentImageUrl);
+  const [preview, setPreview] = React.useState(form.watch(`${fieldName}.imageUrl`));
   const fileRef = form.register(`${fieldName}.file`);
+
+  React.useEffect(() => {
+    const subscription = form.watch((value: any, { name }: any) => {
+      if (name === `${fieldName}.imageUrl`) {
+        setPreview(value[fieldName].imageUrl);
+      }
+    });
+    return () => subscription.unsubscribe();
+  }, [form, fieldName]);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -75,7 +86,7 @@ function ImageUploader({
       const reader = new FileReader();
       reader.onloadend = () => {
         setPreview(reader.result as string);
-        form.setValue(`${fieldName}.url`, ''); // Clear URL field if file is selected
+        form.setValue(`${fieldName}.imageUrl`, ''); // Clear URL field if file is selected
       };
       reader.readAsDataURL(file);
     }
@@ -83,7 +94,7 @@ function ImageUploader({
 
   const handleUrlChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { value } = e.target;
-    form.setValue(`${fieldName}.url`, value);
+    form.setValue(`${fieldName}.imageUrl`, value);
     if (value) {
       setPreview(value);
       form.setValue(`${fieldName}.file`, null); // Clear file input if URL is entered
@@ -111,7 +122,7 @@ function ImageUploader({
           <div className="space-y-4">
             <FormField
               control={form.control}
-              name={`${fieldName}.url`}
+              name={`${fieldName}.imageUrl`}
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Image URL</FormLabel>
@@ -130,7 +141,7 @@ function ImageUploader({
             <FormField
               control={form.control}
               name={`${fieldName}.file`}
-              render={({field}) => (
+              render={() => (
                 <FormItem>
                   <FormLabel>อัปโหลดไฟล์</FormLabel>
                   <FormControl>
@@ -169,22 +180,61 @@ export default function ManageImagesPage() {
 
   type FormValues = z.infer<typeof formSchema>;
 
+  const defaultValues = React.useMemo(() => {
+    const logo = PlaceHolderImages.find(img => img.id === 'logo') || { id: 'logo', description: 'Website Logo', imageUrl: '/logo-placeholder.svg', imageHint: 'logo' };
+    const slider1 = PlaceHolderImages.find(img => img.id === 'slider-1') || { id: 'slider-1', description: 'Slider Image 1', imageUrl: 'https://picsum.photos/seed/img1/1600/800', imageHint: 'placeholder' };
+    const slider2 = PlaceHolderImages.find(img => img.id === 'slider-2') || { id: 'slider-2', description: 'Slider Image 2', imageUrl: 'https://picsum.photos/seed/img2/1600/800', imageHint: 'placeholder' };
+    const slider3 = PlaceHolderImages.find(img => img.id === 'slider-3') || { id: 'slider-3', description: 'Slider Image 3', imageUrl: 'https://picsum.photos/seed/img3/1600/800', imageHint: 'placeholder' };
+    
+    return {
+      logo,
+      sliderImage1: slider1,
+      sliderImage2: slider2,
+      sliderImage3: slider3,
+    };
+  }, []);
+
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
-     defaultValues: {
-        logo: { url: '/logo-placeholder.svg' },
-        sliderImage1: { url: 'https://picsum.photos/seed/img1/1600/800' },
-        sliderImage2: { url: 'https://picsum.photos/seed/img2/1600/800' },
-        sliderImage3: { url: 'https://picsum.photos/seed/img3/1600/800' },
-     }
+    defaultValues
   });
 
-  const onSubmit: SubmitHandler<FormValues> = (data) => {
-    console.log(data);
+  const onSubmit: SubmitHandler<FormValues> = async (data) => {
+    // In a real app, you would upload files to a storage service and get back a URL.
+    // For this prototype, we'll simulate this by using local data URLs for uploaded files.
+    
+    const updatedImages = [data.logo, data.sliderImage1, data.sliderImage2, data.sliderImage3];
+    const finalImageData = await Promise.all(updatedImages.map(async (imgData: any) => {
+        if (imgData.file && imgData.file.length > 0) {
+            const file = imgData.file[0];
+            const reader = new FileReader();
+            const dataUrl = await new Promise<string>(resolve => {
+                reader.onloadend = () => resolve(reader.result as string);
+                reader.readAsDataURL(file);
+            });
+            return { ...imgData, imageUrl: dataUrl, file: undefined };
+        }
+        return { ...imgData, file: undefined };
+    }));
+    
+    // This is a placeholder for an API call to update the placeholder-images.json file
+    // In a real Next.js app, this would be an API route.
+    console.log("Saving data:", { placeholderImages: finalImageData });
+    
     toast({
       title: 'อัปเดตรูปภาพแล้ว',
-      description: 'รูปภาพของคุณถูกบันทึกเรียบร้อยแล้ว',
+      description: 'รูปภาพของคุณถูกบันทึกเรียบร้อยแล้ว (จำลอง)',
     });
+     // Here you would typically make an API call to a server-side endpoint
+     // to update the `placeholder-images.json` file.
+     // Since we can't do that directly from the client, we'll log it.
+     console.log("This would be sent to an API to update placeholder-images.json");
+     console.log(JSON.stringify({ placeholderImages: finalImageData }, null, 2));
+
+     toast({
+       title: "บันทึกการเปลี่ยนแปลงแล้ว (จำลอง)",
+       description: "ในแอปจริง ข้อมูลจะถูกส่งไปบันทึกที่เซิร์ฟเวอร์",
+     });
   };
 
   return (
@@ -203,7 +253,6 @@ export default function ManageImagesPage() {
             <ImageUploader
                 title="โลโก้ระบบ"
                 description="โลโก้นี้จะปรากฏในส่วนหัวและหน้าเข้าสู่ระบบ"
-                currentImageUrl={form.watch('logo.url') || '/logo-placeholder.svg'}
                 recommendedSize="128x128 px"
                 form={form}
                 fieldName="logo"
@@ -216,7 +265,6 @@ export default function ManageImagesPage() {
             <ImageUploader
                 title="รูปภาพสไลด์ 1"
                 description="รูปภาพแรกในสไลด์หน้าแรก"
-                currentImageUrl={form.watch('sliderImage1.url') || 'https://picsum.photos/seed/img1/1600/800'}
                 recommendedSize="1600x800 px"
                 form={form}
                 fieldName="sliderImage1"
@@ -224,7 +272,6 @@ export default function ManageImagesPage() {
             <ImageUploader
                 title="รูปภาพสไลด์ 2"
                 description="รูปภาพที่สองในสไลด์หน้าแรก"
-                currentImageUrl={form.watch('sliderImage2.url') || 'https://picsum.photos/seed/img2/1600/800'}
                 recommendedSize="1600x800 px"
                 form={form}
                 fieldName="sliderImage2"
@@ -232,7 +279,6 @@ export default function ManageImagesPage() {
             <ImageUploader
                 title="รูปภาพสไลด์ 3"
                 description="รูปภาพที่สามในสไลด์หน้าแรก"
-                currentImageUrl={form.watch('sliderImage3.url') || 'https://picsum.photos/seed/img3/1600/800'}
                 recommendedSize="1600x800 px"
                 form={form}
                 fieldName="sliderImage3"

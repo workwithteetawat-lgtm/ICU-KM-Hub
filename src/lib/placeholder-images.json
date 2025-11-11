@@ -1,6 +1,12 @@
 {
   "placeholderImages": [
     {
+      "id": "logo",
+      "description": "Website Logo",
+      "imageUrl": "/logo-placeholder.svg",
+      "imageHint": "logo"
+    },
+    {
       "id": "slider-1",
       "description": "A modern hospital interior with a nurse using a tablet.",
       "imageUrl": "https://images.unsplash.com/photo-1758206523711-f20bb01033a5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxob3NwaXRhbCUyMHRlY2hub2xvZ3l8ZW58MHx8fHwxNzYyODYzMTA0fDA&ixlib=rb-4.1.0&q=80&w=1080",
