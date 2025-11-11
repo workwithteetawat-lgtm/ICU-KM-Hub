@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Menu, BookOpen, Newspaper, ClipboardCheck, PlaySquare, Shield, LogIn } from 'lucide-react';
+import { Menu, BookOpen, Newspaper, ClipboardCheck, PlaySquare, LogIn } from 'lucide-react';
 
 import { Logo } from '@/components/logo';
 import { ThemeToggle } from '@/components/theme-toggle';
@@ -32,12 +32,6 @@ export function MainHeader() {
         <div className="flex flex-1 items-center justify-end space-x-2">
           <ThemeToggle />
           <div className="hidden md:flex items-center space-x-2">
-            <Button variant="ghost" asChild>
-              <Link href="/admin">
-                <Shield className="mr-2 h-4 w-4" />
-                Admin
-              </Link>
-            </Button>
             <Button asChild>
               <Link href="/login">
                 <LogIn className="mr-2 h-4 w-4" />
@@ -70,12 +64,6 @@ export function MainHeader() {
                   ))}
                 </nav>
                 <div className="mt-auto p-4 border-t">
-                  <Button variant="outline" className="w-full justify-start mb-2" asChild>
-                    <Link href="/admin">
-                      <Shield className="mr-2 h-4 w-4" />
-                      Admin
-                    </Link>
-                  </Button>
                   <Button className="w-full justify-start" asChild>
                     <Link href="/login">
                       <LogIn className="mr-2 h-4 w-4" />
