@@ -1,3 +1,22 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "slider-1",
+      "description": "A modern hospital interior with a nurse using a tablet.",
+      "imageUrl": "https://images.unsplash.com/photo-1758206523711-f20bb01033a5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxob3NwaXRhbCUyMHRlY2hub2xvZ3l8ZW58MHx8fHwxNzYyODYzMTA0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "hospital technology"
+    },
+    {
+      "id": "slider-2",
+      "description": "A team of medical professionals collaborating in an ICU.",
+      "imageUrl": "https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxtZWRpY2FsJTIwdGVhbXxlbnwwfHx8fDE3NjI4NjMxMDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "medical team"
+    },
+    {
+      "id": "slider-3",
+      "description": "Close-up of a medical monitor showing vital signs.",
+      "imageUrl": "https://images.unsplash.com/photo-1700832082152-0416a3ee5e60?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtZWRpY2FsJTIwZXF1aXBtZW50fGVufDB8fHx8MTc2MjgwNjE0M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "medical equipment"
+    }
+  ]
 }
