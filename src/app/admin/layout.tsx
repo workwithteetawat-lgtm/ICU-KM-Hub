@@ -1,6 +1,14 @@
 
 import Link from 'next/link';
-import { BookOpen, LogOut, Newspaper, LayoutDashboard, Image as ImageIcon } from 'lucide-react';
+import {
+  BookOpen,
+  LogOut,
+  Newspaper,
+  LayoutDashboard,
+  Image as ImageIcon,
+  GraduationCap,
+  ClipboardCheck,
+} from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { Logo } from '@/components/logo';
@@ -10,6 +18,16 @@ const navLinks = [
     href: '/admin/dashboard',
     label: 'Dashboard',
     icon: LayoutDashboard,
+  },
+  {
+    href: '/admin/course-management',
+    label: 'Course Management',
+    icon: GraduationCap,
+  },
+  {
+    href: '/admin/test-management',
+    label: 'Test Management',
+    icon: ClipboardCheck,
   },
   {
     href: '/admin/knowledge-library',
