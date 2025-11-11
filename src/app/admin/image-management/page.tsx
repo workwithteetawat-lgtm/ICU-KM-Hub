@@ -29,9 +29,25 @@ import { useToast } from '@/hooks/use-toast';
 import { Separator } from '@/components/ui/separator';
 
 const imageSchema = z.object({
-  url: z.string().url('โปรดป้อน URL ที่ถูกต้อง').optional(),
+  url: z.string().optional(),
   file: z.any().optional(),
+}).refine(data => !!data.url || !!data.file, {
+    message: 'โปรดป้อน URL หรืออัปโหลดไฟล์',
+    path: ['url'],
+}).refine(data => {
+    if (data.url && data.url.trim().length > 0) {
+        try {
+            new URL(data.url);
+        } catch (error) {
+            return false;
+        }
+    }
+    return true;
+}, {
+    message: 'โปรดป้อน URL ที่ถูกต้อง',
+    path: ['url'],
 });
+
 
 type ImageFormValues = z.infer<typeof imageSchema>;
 
@@ -59,10 +75,22 @@ function ImageUploader({
       const reader = new FileReader();
       reader.onloadend = () => {
         setPreview(reader.result as string);
+        form.setValue(`${fieldName}.url`, ''); // Clear URL field if file is selected
       };
       reader.readAsDataURL(file);
     }
   };
+
+  const handleUrlChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { value } = e.target;
+    form.setValue(`${fieldName}.url`, value);
+    if (value) {
+      setPreview(value);
+      form.setValue(`${fieldName}.file`, null); // Clear file input if URL is entered
+      const fileInput = document.getElementById(`${fieldName}-file-input`) as HTMLInputElement;
+      if(fileInput) fileInput.value = '';
+    }
+  }
 
   return (
     <Card>
@@ -74,7 +102,7 @@ function ImageUploader({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
           <div className="relative aspect-video w-full rounded-md overflow-hidden border">
             <Image
-              src={preview}
+              src={preview || 'https://placehold.co/1600x800?text=No+Image'}
               alt={title}
               fill
               className="object-contain"
@@ -91,10 +119,7 @@ function ImageUploader({
                     <Input
                       placeholder="https://example.com/image.png"
                       {...field}
-                      onChange={(e) => {
-                        field.onChange(e);
-                        if (e.target.value) setPreview(e.target.value);
-                      }}
+                      onChange={handleUrlChange}
                     />
                   </FormControl>
                   <FormMessage />
@@ -105,11 +130,12 @@ function ImageUploader({
             <FormField
               control={form.control}
               name={`${fieldName}.file`}
-              render={() => (
+              render={({field}) => (
                 <FormItem>
                   <FormLabel>อัปโหลดไฟล์</FormLabel>
                   <FormControl>
                     <Input
+                      id={`${fieldName}-file-input`}
                       type="file"
                       accept="image/*"
                       {...fileRef}
