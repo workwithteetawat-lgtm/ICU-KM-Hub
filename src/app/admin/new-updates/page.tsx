@@ -51,10 +51,10 @@ import {
 import { useToast } from '@/hooks/use-toast';
 
 const updateSchema = z.object({
-  title: z.string().min(1, 'Title is required.'),
-  url: z.string().url('Please enter a valid URL.'),
-  year: z.string().min(4, 'Please enter a valid year.').max(4),
-  category: z.string().min(1, 'Category is required.'),
+  title: z.string().min(1, 'จำเป็นต้องใส่ชื่อเรื่อง'),
+  url: z.string().url('โปรดป้อน URL ที่ถูกต้อง'),
+  year: z.string().min(4, 'โปรดป้อนปีที่ถูกต้อง').max(4, 'โปรดป้อนปีที่ถูกต้อง'),
+  category: z.string().min(1, 'จำเป็นต้องเลือกหมวดหมู่'),
 });
 
 type UpdateFormValues = z.infer<typeof updateSchema>;
@@ -63,14 +63,14 @@ const sampleUpdates = [
   {
     id: 1,
     title: 'New Research on Post-ICU Cognitive Impairment',
-    category: 'Research',
+    category: 'งานวิจัย',
     year: '2024',
     url: 'https://example.com/post-icu-research',
   },
   {
     id: 2,
     title: 'Upcoming Webinar: Innovations in Critical Care',
-    category: 'Events',
+    category: 'กิจกรรม',
     year: '2024',
     url: 'https://example.com/critical-care-webinar',
   },
@@ -97,8 +97,8 @@ function UpdateForm({
   const onSubmit: SubmitHandler<UpdateFormValues> = (data) => {
     console.log(data);
     toast({
-      title: update ? 'Update Saved' : 'Update Added',
-      description: `The update "${data.title}" has been saved successfully.`,
+      title: update ? 'บันทึกการอัปเดตแล้ว' : 'เพิ่มการอัปเดตแล้ว',
+      description: `การอัปเดต "${data.title}" ถูกบันทึกเรียบร้อยแล้ว`,
     });
     closeDialog();
   };
@@ -111,9 +111,9 @@ function UpdateForm({
           name="title"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Title</FormLabel>
+              <FormLabel>ชื่อเรื่อง</FormLabel>
               <FormControl>
-                <Input placeholder="Enter update title" {...field} />
+                <Input placeholder="กรอกชื่อเรื่อง" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -138,9 +138,9 @@ function UpdateForm({
             name="year"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Year</FormLabel>
+                <FormLabel>ปี (ค.ศ.)</FormLabel>
                 <FormControl>
-                  <Input type="number" placeholder="e.g., 2024" {...field} />
+                  <Input type="number" placeholder="เช่น 2024" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -151,17 +151,17 @@ function UpdateForm({
             name="category"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Category</FormLabel>
+                <FormLabel>หมวดหมู่</FormLabel>
                 <Select onValueChange={field.onChange} defaultValue={field.value}>
                   <FormControl>
                     <SelectTrigger>
-                      <SelectValue placeholder="Select a category" />
+                      <SelectValue placeholder="เลือกหมวดหมู่" />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
-                    <SelectItem value="research">Research</SelectItem>
-                    <SelectItem value="news">News</SelectItem>
-                    <SelectItem value="events">Events</SelectItem>
+                    <SelectItem value="research">งานวิจัย</SelectItem>
+                    <SelectItem value="news">ข่าวสาร</SelectItem>
+                    <SelectItem value="events">กิจกรรม</SelectItem>
                   </SelectContent>
                 </Select>
                 <FormMessage />
@@ -173,11 +173,11 @@ function UpdateForm({
         <DialogFooter className="pt-4">
           <DialogClose asChild>
             <Button type="button" variant="outline">
-              Cancel
+              ยกเลิก
             </Button>
           </DialogClose>
           <Button type="submit" disabled={form.formState.isSubmitting}>
-            {form.formState.isSubmitting ? 'Saving...' : 'Save Update'}
+            {form.formState.isSubmitting ? 'กำลังบันทึก...' : 'บันทึก'}
           </Button>
         </DialogFooter>
       </form>
@@ -204,21 +204,21 @@ export default function ManageNewUpdatesPage() {
       <CardHeader>
         <div className="flex justify-between items-start">
           <div>
-            <CardTitle>Manage New Updates</CardTitle>
+            <CardTitle>จัดการข่าวสารใหม่</CardTitle>
             <CardDescription>
-              Add, edit, and delete new updates and announcements.
+              เพิ่ม, แก้ไข, และลบข่าวสารใหม่และประกาศต่างๆ
             </CardDescription>
           </div>
           <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
               <Button onClick={handleAddNew}>
                 <PlusCircle className="mr-2 h-4 w-4" />
-                Add Update
+                เพิ่มข่าวสาร
               </Button>
             </DialogTrigger>
             <DialogContent className="sm:max-w-[625px]">
               <DialogHeader>
-                <DialogTitle>{editingUpdate ? 'Edit Update' : 'Add New Update'}</DialogTitle>
+                <DialogTitle>{editingUpdate ? 'แก้ไขข่าวสาร' : 'เพิ่มข่าวสารใหม่'}</DialogTitle>
               </DialogHeader>
               <UpdateForm closeDialog={() => setOpen(false)} update={editingUpdate} />
             </DialogContent>
@@ -229,10 +229,10 @@ export default function ManageNewUpdatesPage() {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Title</TableHead>
-              <TableHead>Category</TableHead>
-              <TableHead>Year</TableHead>
-              <TableHead className="text-right">Actions</TableHead>
+              <TableHead>ชื่อเรื่อง</TableHead>
+              <TableHead>หมวดหมู่</TableHead>
+              <TableHead>ปี (ค.ศ.)</TableHead>
+              <TableHead className="text-right">การกระทำ</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>

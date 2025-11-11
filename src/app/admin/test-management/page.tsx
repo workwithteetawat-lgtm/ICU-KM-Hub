@@ -59,26 +59,26 @@ export default function TestManagementPage() {
         <CardHeader>
           <div className="flex justify-between items-start">
             <div>
-              <CardTitle>Test & Evaluation Management</CardTitle>
+              <CardTitle>จัดการแบบทดสอบและประเมินผล</CardTitle>
               <CardDescription>
-                Create, edit, and manage Pre-Tests and Post-Tests for all courses.
+                สร้าง, แก้ไข, และจัดการแบบทดสอบก่อนเรียนและหลังเรียนสำหรับทุกหลักสูตร
               </CardDescription>
             </div>
             <Button>
               <PlusCircle className="mr-2 h-4 w-4" />
-              Create New Test
+              สร้างแบบทดสอบใหม่
             </Button>
           </div>
         </CardHeader>
         <CardContent>
           <div className="flex items-center gap-4 mb-4">
-            <p className="text-sm font-medium">Filter by course:</p>
+            <p className="text-sm font-medium">กรองตามหลักสูตร:</p>
             <Select>
               <SelectTrigger className="w-[280px]">
-                <SelectValue placeholder="All Courses" />
+                <SelectValue placeholder="ทุกหลักสูตร" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">All Courses</SelectItem>
+                <SelectItem value="all">ทุกหลักสูตร</SelectItem>
                 <SelectItem value="course1">Introduction to Critical Care</SelectItem>
                 <SelectItem value="course2">Advanced Ventilator Management</SelectItem>
               </SelectContent>
@@ -87,11 +87,11 @@ export default function TestManagementPage() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Test Title</TableHead>
-                <TableHead>Course</TableHead>
-                <TableHead className="text-center">Type</TableHead>
-                <TableHead className="text-center">Questions</TableHead>
-                <TableHead className="text-right">Actions</TableHead>
+                <TableHead>ชื่อแบบทดสอบ</TableHead>
+                <TableHead>หลักสูตร</TableHead>
+                <TableHead className="text-center">ประเภท</TableHead>
+                <TableHead className="text-center">จำนวนคำถาม</TableHead>
+                <TableHead className="text-right">การกระทำ</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -101,7 +101,7 @@ export default function TestManagementPage() {
                   <TableCell>{test.course}</TableCell>
                   <TableCell className="text-center">
                     <Badge variant={test.type === 'Pre-Test' ? 'default' : 'secondary'}>
-                      {test.type}
+                      {test.type === 'Pre-Test' ? 'ก่อนเรียน' : 'หลังเรียน'}
                     </Badge>
                   </TableCell>
                   <TableCell className="text-center">{test.questions}</TableCell>
@@ -126,11 +126,11 @@ export default function TestManagementPage() {
 
       <Card>
           <CardHeader>
-            <CardTitle>Placeholder: Test Editor</CardTitle>
-            <CardDescription>This section will contain the form to build tests, add questions (single choice, multiple choice, true/false), and assign them to courses.</CardDescription>
+            <CardTitle>ตัวแก้ไขแบบทดสอบ (Placeholder)</CardTitle>
+            <CardDescription>ส่วนนี้จะใช้สำหรับสร้างแบบทดสอบ, เพิ่มคำถาม (ตัวเลือกเดียว, หลายตัวเลือก, ถูก/ผิด), และกำหนดให้กับหลักสูตร</CardDescription>
           </CardHeader>
           <CardContent className="text-center text-muted-foreground py-12">
-            <p>Test creation and question management interface will be implemented here.</p>
+            <p>ส่วนติดต่อผู้ใช้สำหรับสร้างแบบทดสอบและจัดการคำถามจะถูกนำมาใช้ที่นี่</p>
           </CardContent>
       </Card>
     </div>

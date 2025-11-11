@@ -52,7 +52,7 @@ export default function AdminLoginPage() {
     } else {
       toast({
         variant: 'destructive',
-        title: 'Login Failed',
+        title: 'เข้าระบบไม่สำเร็จ',
         description: 'อีเมลหรือรหัสผ่านไม่ถูกต้อง',
       });
     }
@@ -65,9 +65,9 @@ export default function AdminLoginPage() {
           <div className="mb-4 flex justify-center">
             <Logo />
           </div>
-          <CardTitle className="text-2xl font-headline">Admin Login</CardTitle>
+          <CardTitle className="text-2xl font-headline">เข้าสู่ระบบผู้ดูแล</CardTitle>
           <CardDescription>
-            Enter your administrator credentials to access the dashboard.
+            กรอกข้อมูลผู้ดูแลเพื่อเข้าสู่แดชบอร์ด
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -78,7 +78,7 @@ export default function AdminLoginPage() {
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Email</FormLabel>
+                    <FormLabel>อีเมล</FormLabel>
                     <FormControl>
                       <Input
                         type="email"
@@ -95,7 +95,7 @@ export default function AdminLoginPage() {
                 name="password"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Password</FormLabel>
+                    <FormLabel>รหัสผ่าน</FormLabel>
                     <FormControl>
                       <Input type="password" {...field} />
                     </FormControl>
@@ -104,12 +104,12 @@ export default function AdminLoginPage() {
                 )}
               />
               <Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>
-                {form.formState.isSubmitting ? 'Logging in...' : 'Login'}
+                {form.formState.isSubmitting ? 'กำลังเข้าสู่ระบบ...' : 'เข้าสู่ระบบ'}
               </Button>
             </form>
           </Form>
           <Button variant="outline" className="w-full mt-4" asChild>
-            <Link href="/login">Return to Member Login</Link>
+            <Link href="/login">กลับสู่หน้าเข้าสู่ระบบสมาชิก</Link>
           </Button>
         </CardContent>
       </Card>

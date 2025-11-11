@@ -16,26 +16,26 @@ import { Logo } from '@/components/logo';
 const navLinks = [
   {
     href: '/admin/dashboard',
-    label: 'Dashboard',
+    label: 'แดชบอร์ด',
     icon: LayoutDashboard,
   },
   {
     href: '/admin/course-management',
-    label: 'Course Management',
+    label: 'จัดการหลักสูตร',
     icon: GraduationCap,
   },
   {
     href: '/admin/test-management',
-    label: 'Test Management',
+    label: 'จัดการแบบทดสอบ',
     icon: ClipboardCheck,
   },
   {
     href: '/admin/knowledge-library',
-    label: 'Knowledge Library',
+    label: 'จัดการคลังความรู้',
     icon: BookOpen,
   },
-  { href: '/admin/new-updates', label: 'New Updates', icon: Newspaper },
-  { href: '/admin/image-management', label: 'Image Management', icon: ImageIcon },
+  { href: '/admin/new-updates', label: 'จัดการข่าวสารใหม่', icon: Newspaper },
+  { href: '/admin/image-management', label: 'จัดการรูปภาพ', icon: ImageIcon },
 ];
 
 export default function AdminLayout({
@@ -68,7 +68,7 @@ export default function AdminLayout({
           <Button variant="outline" className="w-full justify-start" asChild>
             <Link href="/">
               <LogOut className="mr-2 h-4 w-4" />
-              Logout
+              ออกจากระบบ
             </Link>
           </Button>
         </div>

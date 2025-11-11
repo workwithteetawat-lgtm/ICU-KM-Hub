@@ -29,7 +29,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Separator } from '@/components/ui/separator';
 
 const imageSchema = z.object({
-  url: z.string().url('Please enter a valid URL.').optional(),
+  url: z.string().url('โปรดป้อน URL ที่ถูกต้อง').optional(),
   file: z.any().optional(),
 });
 
@@ -101,13 +101,13 @@ function ImageUploader({
                 </FormItem>
               )}
             />
-            <div className="text-center my-2 text-sm text-muted-foreground">OR</div>
+            <div className="text-center my-2 text-sm text-muted-foreground">หรือ</div>
             <FormField
               control={form.control}
               name={`${fieldName}.file`}
               render={() => (
                 <FormItem>
-                  <FormLabel>Upload File</FormLabel>
+                  <FormLabel>อัปโหลดไฟล์</FormLabel>
                   <FormControl>
                     <Input
                       type="file"
@@ -121,7 +121,7 @@ function ImageUploader({
               )}
             />
             <p className="text-xs text-muted-foreground">
-              Recommended size: {recommendedSize}
+              ขนาดที่แนะนำ: {recommendedSize}
             </p>
           </div>
         </div>
@@ -156,8 +156,8 @@ export default function ManageImagesPage() {
   const onSubmit: SubmitHandler<FormValues> = (data) => {
     console.log(data);
     toast({
-      title: 'Images Updated',
-      description: 'Your images have been saved successfully.',
+      title: 'อัปเดตรูปภาพแล้ว',
+      description: 'รูปภาพของคุณถูกบันทึกเรียบร้อยแล้ว',
     });
   };
 
@@ -165,9 +165,9 @@ export default function ManageImagesPage() {
     <div className="space-y-6">
       <Card>
           <CardHeader>
-            <CardTitle>Manage System Images</CardTitle>
+            <CardTitle>จัดการรูปภาพระบบ</CardTitle>
             <CardDescription>
-              Upload or provide URLs for the system logo and homepage slider images.
+              อัปโหลดหรือวาง URL สำหรับโลโก้และรูปภาพสไลด์หน้าแรก
             </CardDescription>
           </CardHeader>
       </Card>
@@ -175,8 +175,8 @@ export default function ManageImagesPage() {
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
             <ImageUploader
-                title="System Logo"
-                description="This logo appears in the header and on login pages."
+                title="โลโก้ระบบ"
+                description="โลโก้นี้จะปรากฏในส่วนหัวและหน้าเข้าสู่ระบบ"
                 currentImageUrl={form.watch('logo.url') || '/logo-placeholder.svg'}
                 recommendedSize="128x128 px"
                 form={form}
@@ -185,27 +185,27 @@ export default function ManageImagesPage() {
             
             <Separator />
             
-            <h3 className="text-lg font-medium">Homepage Image Slider</h3>
+            <h3 className="text-lg font-medium">สไลด์รูปภาพหน้าแรก</h3>
 
             <ImageUploader
-                title="Slider Image 1"
-                description="First image in the homepage carousel."
+                title="รูปภาพสไลด์ 1"
+                description="รูปภาพแรกในสไลด์หน้าแรก"
                 currentImageUrl={form.watch('sliderImage1.url') || 'https://picsum.photos/seed/img1/1600/800'}
                 recommendedSize="1600x800 px"
                 form={form}
                 fieldName="sliderImage1"
             />
             <ImageUploader
-                title="Slider Image 2"
-                description="Second image in the homepage carousel."
+                title="รูปภาพสไลด์ 2"
+                description="รูปภาพที่สองในสไลด์หน้าแรก"
                 currentImageUrl={form.watch('sliderImage2.url') || 'https://picsum.photos/seed/img2/1600/800'}
                 recommendedSize="1600x800 px"
                 form={form}
                 fieldName="sliderImage2"
             />
             <ImageUploader
-                title="Slider Image 3"
-                description="Third image in the homepage carousel."
+                title="รูปภาพสไลด์ 3"
+                description="รูปภาพที่สามในสไลด์หน้าแรก"
                 currentImageUrl={form.watch('sliderImage3.url') || 'https://picsum.photos/seed/img3/1600/800'}
                 recommendedSize="1600x800 px"
                 form={form}
@@ -215,7 +215,7 @@ export default function ManageImagesPage() {
             <div className="flex justify-end">
                 <Button type="submit" disabled={form.formState.isSubmitting}>
                   <Upload className="mr-2 h-4 w-4" />
-                  {form.formState.isSubmitting ? 'Saving...' : 'Save All Changes'}
+                  {form.formState.isSubmitting ? 'กำลังบันทึก...' : 'บันทึกการเปลี่ยนแปลงทั้งหมด'}
                 </Button>
             </div>
         </form>

@@ -52,12 +52,12 @@ import {
 import { useToast } from '@/hooks/use-toast';
 
 const documentSchema = z.object({
-  title: z.string().min(1, 'Title is required.'),
+  title: z.string().min(1, 'จำเป็นต้องใส่ชื่อเรื่อง'),
   abstract: z.string().optional(),
-  url: z.string().url('Please enter a valid URL.').optional(),
+  url: z.string().url('โปรดป้อน URL ที่ถูกต้อง').optional(),
   file: z.any().optional(),
-  year: z.string().min(4, 'Please enter a valid year.').max(4),
-  category: z.string().min(1, 'Category is required.'),
+  year: z.string().min(4, 'โปรดป้อนปีที่ถูกต้อง').max(4, 'โปรดป้อนปีที่ถูกต้อง'),
+  category: z.string().min(1, 'จำเป็นต้องเลือกหมวดหมู่'),
 });
 
 type DocumentFormValues = z.infer<typeof documentSchema>;
@@ -66,7 +66,7 @@ const sampleDocuments = [
   {
     id: 1,
     title: 'Advanced Ventilator Management',
-    category: 'Respiratory',
+    category: 'ระบบทางเดินหายใจ',
     year: '2023',
     url: 'https://example.com/ventilator-management',
     abstract: 'An in-depth guide to modern ventilator techniques in the ICU.'
@@ -74,7 +74,7 @@ const sampleDocuments = [
   {
     id: 2,
     title: 'Sepsis and Septic Shock Guidelines',
-    category: 'Infection Control',
+    category: 'การควบคุมการติดเชื้อ',
     year: '2024',
     url: 'https://example.com/sepsis-guidelines',
     abstract: 'The latest Surviving Sepsis Campaign guidelines for managing sepsis.'
@@ -103,8 +103,8 @@ function DocumentForm({
   const onSubmit: SubmitHandler<DocumentFormValues> = (data) => {
     console.log(data);
     toast({
-      title: document ? 'Document Updated' : 'Document Added',
-      description: `The document "${data.title}" has been saved successfully.`,
+      title: document ? 'อัปเดตเอกสารแล้ว' : 'เพิ่มเอกสารแล้ว',
+      description: `เอกสาร "${data.title}" ถูกบันทึกเรียบร้อยแล้ว`,
     });
     closeDialog();
   };
@@ -117,9 +117,9 @@ function DocumentForm({
           name="title"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Title</FormLabel>
+              <FormLabel>ชื่อเรื่อง</FormLabel>
               <FormControl>
-                <Input placeholder="Enter document title" {...field} />
+                <Input placeholder="กรอกชื่อเรื่องเอกสาร" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -130,9 +130,9 @@ function DocumentForm({
           name="abstract"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Abstract (ข้อความนำ)</FormLabel>
+              <FormLabel>ข้อความนำ</FormLabel>
               <FormControl>
-                <Textarea placeholder="Enter a short abstract or prefix for the document" {...field} />
+                <Textarea placeholder="กรอกข้อความนำสั้นๆ สำหรับเอกสาร" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -151,13 +151,13 @@ function DocumentForm({
             </FormItem>
           )}
         />
-        <div className="text-center my-2 text-sm text-muted-foreground">OR</div>
+        <div className="text-center my-2 text-sm text-muted-foreground">หรือ</div>
         <FormField
           control={form.control}
           name="file"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Upload PDF File</FormLabel>
+              <FormLabel>อัปโหลดไฟล์ PDF</FormLabel>
               <FormControl>
                 <Input type="file" accept=".pdf" {...field} />
               </FormControl>
@@ -171,9 +171,9 @@ function DocumentForm({
             name="year"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Year</FormLabel>
+                <FormLabel>ปี (ค.ศ.)</FormLabel>
                 <FormControl>
-                  <Input type="number" placeholder="e.g., 2024" {...field} />
+                  <Input type="number" placeholder="เช่น 2024" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -184,18 +184,18 @@ function DocumentForm({
             name="category"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Category</FormLabel>
+                <FormLabel>หมวดหมู่</FormLabel>
                 <Select onValueChange={field.onChange} defaultValue={field.value}>
                   <FormControl>
                     <SelectTrigger>
-                      <SelectValue placeholder="Select a category" />
+                      <SelectValue placeholder="เลือกหมวดหมู่" />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
-                    <SelectItem value="respiratory">Respiratory</SelectItem>
-                    <SelectItem value="cardiovascular">Cardiovascular</SelectItem>
-                    <SelectItem value="neurology">Neurology</SelectItem>
-                    <SelectItem value="infection-control">Infection Control</SelectItem>
+                    <SelectItem value="respiratory">ระบบทางเดินหายใจ</SelectItem>
+                    <SelectItem value="cardiovascular">ระบบหัวใจและหลอดเลือด</SelectItem>
+                    <SelectItem value="neurology">ระบบประสาท</SelectItem>
+                    <SelectItem value="infection-control">การควบคุมการติดเชื้อ</SelectItem>
                   </SelectContent>
                 </Select>
                 <FormMessage />
@@ -207,11 +207,11 @@ function DocumentForm({
         <DialogFooter className="pt-4">
           <DialogClose asChild>
             <Button type="button" variant="outline">
-              Cancel
+              ยกเลิก
             </Button>
           </DialogClose>
           <Button type="submit" disabled={form.formState.isSubmitting}>
-            {form.formState.isSubmitting ? 'Saving...' : 'Save Document'}
+            {form.formState.isSubmitting ? 'กำลังบันทึก...' : 'บันทึกเอกสาร'}
           </Button>
         </DialogFooter>
       </form>
@@ -239,21 +239,21 @@ export default function ManageKnowledgeLibraryPage() {
       <CardHeader>
         <div className="flex justify-between items-start">
           <div>
-            <CardTitle>Manage Knowledge Library</CardTitle>
+            <CardTitle>จัดการคลังความรู้</CardTitle>
             <CardDescription>
-              Add, edit, and delete knowledge library resources.
+              เพิ่ม, แก้ไข, และลบข้อมูลในคลังความรู้
             </CardDescription>
           </div>
           <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
               <Button onClick={handleAddNew}>
                 <PlusCircle className="mr-2 h-4 w-4" />
-                Add Document
+                เพิ่มเอกสาร
               </Button>
             </DialogTrigger>
             <DialogContent className="sm:max-w-[625px]">
               <DialogHeader>
-                <DialogTitle>{editingDocument ? 'Edit Document' : 'Add New Document'}</DialogTitle>
+                <DialogTitle>{editingDocument ? 'แก้ไขเอกสาร' : 'เพิ่มเอกสารใหม่'}</DialogTitle>
               </DialogHeader>
               <DocumentForm closeDialog={() => setOpen(false)} document={editingDocument} />
             </DialogContent>
@@ -264,10 +264,10 @@ export default function ManageKnowledgeLibraryPage() {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Title</TableHead>
-              <TableHead>Category</TableHead>
-              <TableHead>Year</TableHead>
-              <TableHead className="text-right">Actions</TableHead>
+              <TableHead>ชื่อเรื่อง</TableHead>
+              <TableHead>หมวดหมู่</TableHead>
+              <TableHead>ปี (ค.ศ.)</TableHead>
+              <TableHead className="text-right">การกระทำ</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>

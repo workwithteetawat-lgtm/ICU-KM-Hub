@@ -10,7 +10,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { PlusCircle, Edit, Trash2, Upload, Video, FileText } from 'lucide-react';
+import { PlusCircle, Edit, Trash2 } from 'lucide-react';
 import {
   Table,
   TableBody,
@@ -45,14 +45,14 @@ export default function CourseManagementPage() {
         <CardHeader>
           <div className="flex justify-between items-start">
             <div>
-              <CardTitle>Course Management</CardTitle>
+              <CardTitle>จัดการหลักสูตร</CardTitle>
               <CardDescription>
-                Manage courses, lessons, videos, and supplementary materials.
+                จัดการหลักสูตร, บทเรียน, วิดีโอ, และเอกสารประกอบ
               </CardDescription>
             </div>
             <Button>
               <PlusCircle className="mr-2 h-4 w-4" />
-              Add New Course
+              เพิ่มหลักสูตรใหม่
             </Button>
           </div>
         </CardHeader>
@@ -60,11 +60,11 @@ export default function CourseManagementPage() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Course Title</TableHead>
-                <TableHead className="text-center">Modules</TableHead>
-                <TableHead className="text-center">Pre-Test</TableHead>
-                <TableHead className="text-center">Post-Test</TableHead>
-                <TableHead className="text-right">Actions</TableHead>
+                <TableHead>ชื่อหลักสูตร</TableHead>
+                <TableHead className="text-center">จำนวนบทเรียน</TableHead>
+                <TableHead className="text-center">แบบทดสอบก่อนเรียน</TableHead>
+                <TableHead className="text-center">แบบทดสอบหลังเรียน</TableHead>
+                <TableHead className="text-right">การกระทำ</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -74,16 +74,16 @@ export default function CourseManagementPage() {
                   <TableCell className="text-center">{course.modules}</TableCell>
                   <TableCell className="text-center">
                     {course.hasPreTest ? (
-                      <Badge variant="secondary">Available</Badge>
+                      <Badge variant="secondary">มี</Badge>
                     ) : (
-                      <Badge variant="outline">N/A</Badge>
+                      <Badge variant="outline">ไม่มี</Badge>
                     )}
                   </TableCell>
                   <TableCell className="text-center">
                     {course.hasPostTest ? (
-                      <Badge variant="secondary">Available</Badge>
+                      <Badge variant="secondary">มี</Badge>
                     ) : (
-                      <Badge variant="outline">N/A</Badge>
+                      <Badge variant="outline">ไม่มี</Badge>
                     )}
                   </TableCell>
                   <TableCell className="text-right">
@@ -107,11 +107,11 @@ export default function CourseManagementPage() {
       
       <Card>
           <CardHeader>
-            <CardTitle>Placeholder: Course Editor</CardTitle>
-            <CardDescription>This section will contain the form to add or edit a course and its modules. Admins will be able to upload videos and documents here.</CardDescription>
+            <CardTitle>ตัวแก้ไขหลักสูตร (Placeholder)</CardTitle>
+            <CardDescription>ส่วนนี้จะใช้สำหรับฟอร์มเพิ่มหรือแก้ไขหลักสูตรและบทเรียน ผู้ดูแลระบบจะสามารถอัปโหลดวิดีโอและเอกสารได้ที่นี่</CardDescription>
           </CardHeader>
           <CardContent className="text-center text-muted-foreground py-12">
-            <p>Course and lesson management interface will be implemented here.</p>
+            <p>ส่วนติดต่อผู้ใช้สำหรับจัดการหลักสูตรและบทเรียนจะถูกนำมาใช้ที่นี่</p>
           </CardContent>
       </Card>
 

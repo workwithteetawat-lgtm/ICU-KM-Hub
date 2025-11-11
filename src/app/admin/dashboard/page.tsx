@@ -11,16 +11,16 @@ export default function AdminDashboardPage() {
     <div>
       <Card>
         <CardHeader>
-          <CardTitle className="text-2xl font-headline">Dashboard</CardTitle>
+          <CardTitle className="text-2xl font-headline">แดชบอร์ด</CardTitle>
           <CardDescription>
-            Welcome to the administrator dashboard. Select a category from the sidebar to manage content.
+            ยินดีต้อนรับสู่แดชบอร์ดผู้ดูแลระบบ เลือกหมวดหมู่จากแถบด้านข้างเพื่อจัดการเนื้อหา
           </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="text-center py-12">
-            <h3 className="text-lg font-semibold">Content Management Area</h3>
+            <h3 className="text-lg font-semibold">พื้นที่จัดการเนื้อหา</h3>
             <p className="text-muted-foreground mt-2">
-              Management features for different sections of the application will be available here.
+              คุณสมบัติการจัดการสำหรับส่วนต่างๆ ของแอปพลิเคชันจะพร้อมใช้งานที่นี่
             </p>
           </div>
         </CardContent>
