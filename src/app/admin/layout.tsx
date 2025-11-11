@@ -1,17 +1,15 @@
 import Link from 'next/link';
-import { BookOpen, LogOut, Newspaper } from 'lucide-react';
+import { BookOpen, LogOut, Newspaper, LayoutDashboard } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
 import { Logo } from '@/components/logo';
 
 const navLinks = [
+  {
+    href: '/admin/dashboard',
+    label: 'Dashboard',
+    icon: LayoutDashboard,
+  },
   {
     href: '/admin/knowledge-library',
     label: 'Knowledge Library',
@@ -48,7 +46,7 @@ export default function AdminLayout({
         </nav>
         <div className="mt-auto">
           <Button variant="outline" className="w-full justify-start" asChild>
-            <Link href="/admin">
+            <Link href="/">
               <LogOut className="mr-2 h-4 w-4" />
               Logout
             </Link>
