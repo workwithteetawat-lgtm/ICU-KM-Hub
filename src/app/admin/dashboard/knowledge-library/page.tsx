@@ -5,7 +5,7 @@ import React from 'react';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { PlusCircle, Edit, Trash2 } from 'lucide-react';
+import { PlusCircle, Edit, Trash2, Settings } from 'lucide-react';
 
 import {
   Card,
@@ -58,7 +58,7 @@ const documentSchema = z.object({
   file: z.any().optional(),
   year: z.string().min(4, 'โปรดป้อนปีที่ถูกต้อง').max(4, 'โปรดป้อนปีที่ถูกต้อง'),
   category: z.string().min(1, 'จำเป็นต้องเลือกหมวดหมู่'),
-}).refine(data => data.url || data.file, {
+}).refine(data => data.url || (data.file && data.file.length > 0), {
   message: "โปรดใส่ URL หรืออัปโหลดไฟล์",
   path: ["url"],
 });
@@ -84,12 +84,100 @@ const sampleDocuments = [
   },
 ];
 
+const initialCategories = [
+  { id: 'respiratory', name: 'ระบบทางเดินหายใจ' },
+  { id: 'cardiovascular', name: 'ระบบหัวใจและหลอดเลือด' },
+  { id: 'neurology', name: 'ระบบประสาท' },
+  { id: 'infection-control', name: 'การควบคุมการติดเชื้อ' },
+];
+
+function CategoryManager({ categories, setCategories }: { categories: { id: string, name: string }[], setCategories: React.Dispatch<React.SetStateAction<{ id: string, name: string }[]>> }) {
+  const [newCategory, setNewCategory] = React.useState('');
+  const [editingCategory, setEditingCategory] = React.useState<{ id: string, name: string } | null>(null);
+  const { toast } = useToast();
+
+  const handleAddCategory = () => {
+    if (newCategory.trim() === '') {
+      toast({ variant: 'destructive', title: 'ชื่อหมวดหมู่ว่างเปล่า' });
+      return;
+    }
+    const newId = newCategory.toLowerCase().replace(/\s+/g, '-');
+    if (categories.some(cat => cat.id === newId)) {
+      toast({ variant: 'destructive', title: 'มีหมวดหมู่นี้อยู่แล้ว' });
+      return;
+    }
+    setCategories([...categories, { id: newId, name: newCategory }]);
+    setNewCategory('');
+    toast({ title: 'เพิ่มหมวดหมู่แล้ว' });
+  };
+  
+  const handleUpdateCategory = () => {
+    if (!editingCategory || editingCategory.name.trim() === '') {
+        toast({ variant: 'destructive', title: 'ชื่อหมวดหมู่ว่างเปล่า' });
+        return;
+    }
+    setCategories(categories.map(cat => cat.id === editingCategory.id ? editingCategory : cat));
+    setEditingCategory(null);
+    toast({ title: 'อัปเดตหมวดหมู่แล้ว' });
+  }
+
+  const handleDeleteCategory = (id: string) => {
+    setCategories(categories.filter(cat => cat.id !== id));
+    toast({ title: 'ลบหมวดหมู่แล้ว' });
+  };
+
+  return (
+    <div className="space-y-4">
+      <div>
+        <h4 className="font-medium mb-2">เพิ่มหมวดหมู่ใหม่</h4>
+        <div className="flex gap-2">
+          <Input 
+            value={newCategory} 
+            onChange={(e) => setNewCategory(e.target.value)} 
+            placeholder="ชื่อหมวดหมู่ใหม่"
+          />
+          <Button onClick={handleAddCategory}>เพิ่ม</Button>
+        </div>
+      </div>
+      <div className="space-y-2">
+        <h4 className="font-medium">หมวดหมู่ที่มีอยู่</h4>
+        {categories.map(cat => (
+          <div key={cat.id} className="flex items-center gap-2 p-2 border rounded-md">
+            {editingCategory?.id === cat.id ? (
+              <Input 
+                value={editingCategory.name} 
+                onChange={(e) => setEditingCategory({ ...editingCategory, name: e.target.value })}
+                className="flex-1"
+              />
+            ) : (
+              <span className="flex-1">{cat.name}</span>
+            )}
+            {editingCategory?.id === cat.id ? (
+              <Button size="sm" onClick={handleUpdateCategory}>บันทึก</Button>
+            ) : (
+              <Button size="icon" variant="ghost" onClick={() => setEditingCategory(cat)}>
+                <Edit className="h-4 w-4" />
+              </Button>
+            )}
+            <Button size="icon" variant="ghost" className="text-destructive hover:text-destructive" onClick={() => handleDeleteCategory(cat.id)}>
+              <Trash2 className="h-4 w-4" />
+            </Button>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+
 function DocumentForm({
   closeDialog,
   document,
+  categories
 }: {
   closeDialog: () => void;
   document?: DocumentFormValues & { id: number };
+  categories: { id: string, name: string }[];
 }) {
   const { toast } = useToast();
   const form = useForm<DocumentFormValues>({
@@ -162,7 +250,7 @@ function DocumentForm({
             <FormItem>
               <FormLabel>อัปโหลดไฟล์ PDF</FormLabel>
               <FormControl>
-                <Input type="file" accept=".pdf" {...field} />
+                <Input type="file" accept=".pdf" {...field} value={undefined} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -195,10 +283,9 @@ function DocumentForm({
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
-                    <SelectItem value="respiratory">ระบบทางเดินหายใจ</SelectItem>
-                    <SelectItem value="cardiovascular">ระบบหัวใจและหลอดเลือด</SelectItem>
-                    <SelectItem value="neurology">ระบบประสาท</SelectItem>
-                    <SelectItem value="infection-control">การควบคุมการติดเชื้อ</SelectItem>
+                    {categories.map(cat => (
+                      <SelectItem key={cat.id} value={cat.name}>{cat.name}</SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
                 <FormMessage />
@@ -224,17 +311,19 @@ function DocumentForm({
 
 
 export default function ManageKnowledgeLibraryPage() {
-  const [open, setOpen] = React.useState(false);
+  const [documentDialogOpen, setDocumentDialogOpen] = React.useState(false);
+  const [categoryDialogOpen, setCategoryDialogOpen] = React.useState(false);
   const [editingDocument, setEditingDocument] = React.useState<any>(undefined);
+  const [categories, setCategories] = React.useState(initialCategories);
 
   const handleEdit = (doc: any) => {
     setEditingDocument(doc);
-    setOpen(true);
+    setDocumentDialogOpen(true);
   };
   
   const handleAddNew = () => {
     setEditingDocument(undefined);
-    setOpen(true);
+    setDocumentDialogOpen(true);
   }
 
   return (
@@ -247,20 +336,41 @@ export default function ManageKnowledgeLibraryPage() {
               เพิ่ม, แก้ไข, และลบข้อมูลในคลังความรู้
             </CardDescription>
           </div>
-          <Dialog open={open} onOpenChange={setOpen}>
-            <DialogTrigger asChild>
-              <Button onClick={handleAddNew}>
-                <PlusCircle className="mr-2 h-4 w-4" />
-                เพิ่มเอกสาร
-              </Button>
-            </DialogTrigger>
-            <DialogContent className="sm:max-w-[625px]">
-              <DialogHeader>
-                <DialogTitle>{editingDocument ? 'แก้ไขเอกสาร' : 'เพิ่มเอกสารใหม่'}</DialogTitle>
-              </DialogHeader>
-              <DocumentForm closeDialog={() => setOpen(false)} document={editingDocument} />
-            </DialogContent>
-          </Dialog>
+          <div className="flex gap-2">
+            <Dialog open={categoryDialogOpen} onOpenChange={setCategoryDialogOpen}>
+              <DialogTrigger asChild>
+                <Button variant="outline">
+                  <Settings className="mr-2 h-4 w-4" />
+                  จัดการหมวดหมู่
+                </Button>
+              </DialogTrigger>
+              <DialogContent>
+                <DialogHeader>
+                  <DialogTitle>จัดการหมวดหมู่เอกสาร</DialogTitle>
+                </DialogHeader>
+                <CategoryManager categories={categories} setCategories={setCategories} />
+              </DialogContent>
+            </Dialog>
+
+            <Dialog open={documentDialogOpen} onOpenChange={setDocumentDialogOpen}>
+              <DialogTrigger asChild>
+                <Button onClick={handleAddNew}>
+                  <PlusCircle className="mr-2 h-4 w-4" />
+                  เพิ่มเอกสาร
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="sm:max-w-[625px]">
+                <DialogHeader>
+                  <DialogTitle>{editingDocument ? 'แก้ไขเอกสาร' : 'เพิ่มเอกสารใหม่'}</DialogTitle>
+                </DialogHeader>
+                <DocumentForm 
+                  closeDialog={() => setDocumentDialogOpen(false)} 
+                  document={editingDocument} 
+                  categories={categories}
+                />
+              </DialogContent>
+            </Dialog>
+          </div>
         </div>
       </CardHeader>
       <CardContent>
@@ -277,15 +387,19 @@ export default function ManageKnowledgeLibraryPage() {
             {sampleDocuments.map((doc) => (
               <TableRow key={doc.id}>
                 <TableCell className="font-medium">
-                  {doc.abstract && <span className="text-muted-foreground block text-xs">{doc.abstract}</span>}
+                  <span className="text-muted-foreground block text-xs">{doc.abstract}</span>
                   {doc.title}
                 </TableCell>
                 <TableCell>{doc.category}</TableCell>
                 <TableCell>{doc.year}</TableCell>
                 <TableCell className="text-right">
-                  <Button variant="ghost" size="icon" onClick={() => handleEdit(doc)}>
-                    <Edit className="h-4 w-4" />
-                  </Button>
+                   <Dialog open={documentDialogOpen && editingDocument?.id === doc.id} onOpenChange={(isOpen) => { if (!isOpen) setEditingDocument(undefined); setDocumentDialogOpen(isOpen); }}>
+                    <DialogTrigger asChild>
+                      <Button variant="ghost" size="icon" onClick={() => handleEdit(doc)}>
+                        <Edit className="h-4 w-4" />
+                      </Button>
+                    </DialogTrigger>
+                   </Dialog>
                   <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive">
                     <Trash2 className="h-4 w-4" />
                   </Button>
